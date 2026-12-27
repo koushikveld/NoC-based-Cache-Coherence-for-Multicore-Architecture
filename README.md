@@ -6,6 +6,8 @@ over a 2D-mesh network-on-chip. Simulated with Icarus Verilog, waveforms in GTKW
 
 ![MESI transitions in GTKWave](docs/waveform_mesi.png)
 
+**[See all the waveforms, explained step by step](docs/WAVEFORMS.md)**
+
 ## Architecture
 
 ```
@@ -66,6 +68,7 @@ rtl/noc_cc_top.sv       top level
 tb/tb_noc_mesh.sv       network testbench
 tb/tb_noc_cc.sv         full-system testbench
 waves/coherence.gtkw    GTKWave signal layout
+docs/WAVEFORMS.md            waveform pictures, explained
 docs/REGRESSION_RESULTS.md   results as tables
 docs/regression_logs/        raw simulation logs
 ```
