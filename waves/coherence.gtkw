@@ -1,0 +1,93 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Sun Dec 27 13:39:55 2026
+[*]
+[timestart] 10300000
+[size] 1700 1000
+[pos] -1 -1
+*-18.414293 10300000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 230
+[sst_expanded] 1
+[sst_vpaned_height] 296
+@28
+tb_noc_cc.clk
+tb_noc_cc.init_done
+@200
+-MESI state of line 0x1000
+@820
+tb_noc_cc.g_mon[0].mesi_A[7:0]
+tb_noc_cc.g_mon[1].mesi_A[7:0]
+tb_noc_cc.g_mon[2].mesi_A[7:0]
+tb_noc_cc.g_mon[3].mesi_A[7:0]
+@200
+-Core 0
+@28
+tb_noc_cc.g_mon[0].valid
+@820
+tb_noc_cc.g_mon[0].op_name[63:0]
+@22
+tb_noc_cc.g_mon[0].addr[15:0]
+@28
+tb_noc_cc.g_mon[0].rvalid
+@22
+tb_noc_cc.g_mon[0].rdata[31:0]
+@820
+tb_noc_cc.g_mon[0].l1_fsm[63:0]
+tb_noc_cc.g_mon[0].vn0_req[63:0]
+tb_noc_cc.g_mon[0].vn2_rsp[63:0]
+@200
+-Core 1
+@28
+tb_noc_cc.g_mon[1].valid
+@820
+tb_noc_cc.g_mon[1].op_name[63:0]
+@22
+tb_noc_cc.g_mon[1].addr[15:0]
+@28
+tb_noc_cc.g_mon[1].rvalid
+@22
+tb_noc_cc.g_mon[1].rdata[31:0]
+@820
+tb_noc_cc.g_mon[1].l1_fsm[63:0]
+tb_noc_cc.g_mon[1].vn0_req[63:0]
+tb_noc_cc.g_mon[1].vn2_rsp[63:0]
+@200
+-Core 2
+@28
+tb_noc_cc.g_mon[2].valid
+@820
+tb_noc_cc.g_mon[2].op_name[63:0]
+@22
+tb_noc_cc.g_mon[2].addr[15:0]
+@28
+tb_noc_cc.g_mon[2].rvalid
+@22
+tb_noc_cc.g_mon[2].rdata[31:0]
+@820
+tb_noc_cc.g_mon[2].l1_fsm[63:0]
+tb_noc_cc.g_mon[2].vn0_req[63:0]
+tb_noc_cc.g_mon[2].vn2_rsp[63:0]
+@200
+-Core 3
+@28
+tb_noc_cc.g_mon[3].valid
+@820
+tb_noc_cc.g_mon[3].op_name[63:0]
+@22
+tb_noc_cc.g_mon[3].addr[15:0]
+@28
+tb_noc_cc.g_mon[3].rvalid
+@22
+tb_noc_cc.g_mon[3].rdata[31:0]
+@820
+tb_noc_cc.g_mon[3].l1_fsm[63:0]
+tb_noc_cc.g_mon[3].vn0_req[63:0]
+tb_noc_cc.g_mon[3].vn2_rsp[63:0]
+@200
+-Home directory 0
+@820
+tb_noc_cc.g_mon[0].dir_fsm[63:0]
+tb_noc_cc.g_mon[0].vn1_fwd[63:0]
+[pattern_trace] 1
+[pattern_trace] 0

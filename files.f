@@ -1,0 +1,9 @@
+rtl/ccnoc_pkg.sv
+rtl/sync_fifo.sv
+rtl/rr_arbiter.sv
+rtl/noc_router.sv
+rtl/noc_mesh.sv
+rtl/l1_cache.sv
+rtl/directory.sv
+rtl/cc_node.sv
+rtl/noc_cc_top.sv
