@@ -66,6 +66,7 @@ rtl/noc_cc_top.sv       top level
 tb/tb_noc_mesh.sv       network testbench
 tb/tb_noc_cc.sv         full-system testbench
 waves/coherence.gtkw    GTKWave signal layout
+docs/regression_logs/   simulation logs
 ```
 
 ## Running
@@ -115,6 +116,12 @@ messaging, random stress on conflicting lines, and a final read-back.
 | System 2x2, 4 and 64 sets | 4 | pass |
 | System 2x1, 4x2, 4x4 | 6 | pass |
 | Injected protocol bugs | 5 | all detected |
+
+The logs of these runs are in [`docs/regression_logs`](docs/regression_logs):
+
+- `design/`: the 19 runs of the real design. Each one ends in `TEST PASSED`.
+- `fault_injection/`: the 5 runs with a bug injected on purpose. These logs are
+  **expected** to contain errors, which show that the testbench detects the bug.
 
 ### Unloaded latency (2x2)
 

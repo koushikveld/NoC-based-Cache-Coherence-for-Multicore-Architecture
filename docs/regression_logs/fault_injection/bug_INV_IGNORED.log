@@ -1,0 +1,27 @@
+=== NoC cache coherence: 2x2 mesh, 16 L1 sets, seed 1 ===
+[1] Directed MESI transitions
+ERROR 10820000 GRANT: directory 0 grants M on line 100, core 0 still holds it
+ERROR 10820000 GRANT: directory 0 grants M on line 100, core 1 still holds it
+ERROR 10870000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10870000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10880000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10880000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10890000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10890000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10890000 S->I on remote write: core 0 addr 1000 state 1 expected 0
+ERROR 10900000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10900000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10910000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10910000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10910000 S->I on remote write: core 1 addr 1000 state 1 expected 0
+ERROR 10920000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10920000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10930000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10930000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10940000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10940000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+ERROR 10950000 SWMR: set 0 tag 10 core 3 state 3, core 0 state 1
+ERROR 10950000 SWMR: set 0 tag 10 core 3 state 3, core 1 state 1
+Too many errors, stopping
+TEST FAILED
+tb/tb_noc_cc.sv:255: $finish called at 10950000 (1ps)

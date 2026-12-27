@@ -1,0 +1,26 @@
+=== NoC cache coherence: 2x2 mesh, 16 L1 sets, seed 1 ===
+[1] Directed MESI transitions
+ERROR 10610000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10620000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10630000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10630000 M->S on remote read: core 0 addr 1000 state 3 expected 1
+ERROR 10640000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10650000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10660000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10670000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10680000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10690000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10700000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10710000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10720000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10730000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10740000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 10750000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1
+ERROR 11770000 SWMR: set 0 tag 10 core 1 state 2, core 0 state 1
+ERROR 11780000 SWMR: set 0 tag 10 core 1 state 2, core 0 state 1
+ERROR 11790000 SWMR: set 0 tag 10 core 1 state 2, core 0 state 1
+ERROR 11790000 E->S on remote read: core 1 addr 1000 state 2 expected 1
+ERROR 11800000 SWMR: set 0 tag 10 core 1 state 2, core 0 state 1
+Too many errors, stopping
+TEST FAILED
+tb/tb_noc_cc.sv:255: $finish called at 11800000 (1ps)

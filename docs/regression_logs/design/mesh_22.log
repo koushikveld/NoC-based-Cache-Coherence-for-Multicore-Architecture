@@ -1,0 +1,3 @@
+MESH 2x2: sent=2000 received=2000 cycles=811 avg_latency=9.16 max_latency=41 errors=0
+TEST PASSED
+tb/tb_noc_mesh.sv:97: $finish called at 8145000 (1ps)

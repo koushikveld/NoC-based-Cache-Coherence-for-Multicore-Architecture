@@ -1,0 +1,31 @@
+=== NoC cache coherence: 4x4 mesh, 16 L1 sets, seed 1 ===
+[1] Directed MESI transitions
+    errors so far: 0
+[2] Unloaded latency, request to response
+    load miss, home = local tile                 10 cycles
+    load hit                                     3 cycles
+    load miss, home 1 hop away                   12 cycles
+    load miss, home at opposite corner           22 cycles
+    store miss, line E in core 0 (3-hop c2c)     18 cycles
+    load miss, line M in core 1 (3-hop c2c)      14 cycles
+    store upgrade, 1 other sharer                17 cycles
+[3] Atomic counter: 16 cores x 50 increments
+    finished in 3312 cycles
+    counter = 800
+[4] Spin lock: 16 cores x 15 critical sections
+    finished in 20575 cycles
+    protected count = 240
+[5] Producer / consumers: 20 messages
+    finished in 11810 cycles
+[6] Random stress: 16 cores x 50 operations
+    finished in 4282 cycles
+[7] Read back every touched word
+    156 words read
+--- Statistics ---
+    hits=43560 misses=2919 upgrades=357 owned_evictions=214
+    invalidations=1998 cache_to_cache=1228
+--- Race coverage ---
+    forward hit write-back buffer=55 stale PUT at directory=55 INV during upgrade=143
+--- checks=46058 errors=0 cycles=43437
+TEST PASSED
+tb/tb_noc_cc.sv:492: $finish called at 434375000 (1ps)
