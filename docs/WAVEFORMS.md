@@ -8,14 +8,14 @@ Tile 0's response row shows messages from both its cache and its directory.
 
 ## 1. Overview
 
-![Overview of the MESI states in all four cores](waveform_mesi.png)
+![Overview of the MESI states in all four cores](../waves/1_overview.png)
 
 The top rows show the state of the line in each core. Whenever one core holds it in M or E,
 every other core is in I.
 
 ## 2. Core 0 reads, then writes
 
-![Core 0 read miss followed by a silent upgrade](wave_read_then_write.png)
+![Core 0 read miss followed by a silent upgrade](../waves/2_read_then_write.png)
 
 1. Core 0 misses and sends `GETS` to the directory.
 2. No other cache has the line, so the directory replies `DATA_E` and core 0 goes **I -> E**.
@@ -24,7 +24,7 @@ every other core is in I.
 
 ## 3. Core 1 reads the line that core 0 modified
 
-![Dirty line forwarded from core 0 to core 1](wave_read_dirty_line.png)
+![Dirty line forwarded from core 0 to core 1](../waves/3_read_dirty_line.png)
 
 1. Core 1 sends `GETS`.
 2. The directory knows core 0 owns the line and sends it `FWD_GETS`.
@@ -34,7 +34,7 @@ every other core is in I.
 
 ## 4. Core 3 writes the shared line
 
-![Sharers invalidated before core 3 gets write permission](wave_write_invalidates.png)
+![Sharers invalidated before core 3 gets write permission](../waves/4_write_invalidates.png)
 
 1. Core 3 sends `GETM`.
 2. The directory sends `INV` to both sharers.
