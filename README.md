@@ -8,17 +8,7 @@ Waveforms are kept separately: [pictures](waves) | [step-by-step explanation](do
 
 ## Architecture
 
-```
-   core 0         core 1            each tile
-     |              |               +--------------------------------+
-  +------+       +------+           | L1 cache (MESI, write-back)    |
-  |tile 0|=======|tile 1|           | directory + memory slice       |
-  +------+       +------+           | router on each virtual network |
-     ||             ||              +--------------------------------+
-  +------+       +------+
-  |tile 2|=======|tile 3|           === : VN0 request, VN1 forward, VN2 response
-  +------+       +------+
-```
+![Architecture: a 2x2 mesh of tiles, each with a core, L1 cache, home directory, memory slice and routers for three virtual networks](docs/architecture.png)
 
 | Block | Details |
 |---|---|
@@ -67,6 +57,7 @@ tb/tb_noc_mesh.sv       network testbench
 tb/tb_noc_cc.sv         full-system testbench
 waves/*.png             waveform pictures
 waves/coherence.gtkw    GTKWave signal layout
+docs/architecture.png        architecture diagram
 docs/WAVEFORMS.md            waveforms explained step by step
 docs/REGRESSION_RESULTS.md   results as tables
 docs/regression_logs/        raw simulation logs
