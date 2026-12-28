@@ -1,4 +1,4 @@
-# NoC-Based Cache Coherence for Multicore Architecture
+# NoC-Based Directory Cache Coherence for Multicore Architecture Using the MESI Protocol
 
 A cache-coherent multicore memory system in SystemVerilog. Each core has a private L1
 cache. The caches are kept coherent by a distributed MESI directory protocol that runs
