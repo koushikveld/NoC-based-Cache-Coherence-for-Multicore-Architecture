@@ -2,29 +2,29 @@
 [1] Directed MESI transitions
     errors so far: 0
 [2] Unloaded latency, request to response
-    load miss, home = local tile                 10 cycles
-    load hit                                     3 cycles
-    load miss, home 1 hop away                   12 cycles
-    store miss, line E in core 0 (3-hop c2c)     18 cycles
-    load miss, line M in core 1 (3-hop c2c)      14 cycles
-    store upgrade, 1 other sharer                17 cycles
+    load miss, home = local tile                 25 cycles
+    load hit                                     4 cycles
+    load miss, home 1 hop away                   33 cycles
+    store miss, line E in core 0 (3-hop c2c)     49 cycles
+    load miss, line M in core 1 (3-hop c2c)      42 cycles
+    store upgrade, 1 other sharer                53 cycles
 [3] Atomic counter: 2 cores x 50 increments
-    finished in 381 cycles
+    finished in 946 cycles
     counter = 100
 [4] Spin lock: 2 cores x 15 critical sections
-    finished in 678 cycles
+    finished in 1900 cycles
     protected count = 30
 [5] Producer / consumers: 20 messages
-    finished in 2168 cycles
+    finished in 6291 cycles
 [6] Random stress: 2 cores x 1000 operations
-    finished in 17585 cycles
+    finished in 42311 cycles
 [7] Read back every touched word
     218 words read
 --- Statistics ---
-    hits=1219 misses=2000 upgrades=103 owned_evictions=1373
-    invalidations=191 cache_to_cache=362
+    hits=1943 misses=1996 upgrades=102 owned_evictions=1379
+    invalidations=191 cache_to_cache=373
 --- Race coverage ---
-    forward hit write-back buffer=24 stale PUT at directory=24 INV during upgrade=0
---- checks=2675 errors=0 cycles=25784
+    forward hit write-back buffer=42 stale PUT at directory=42 INV during upgrade=0
+--- checks=3394 errors=0 cycles=60226
 TEST PASSED
-tb/tb_noc_cc.sv:492: $finish called at 257845000 (1ps)
+tb/tb_noc_cc.sv:495: $finish called at 602265000 (1ps)

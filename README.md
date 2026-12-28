@@ -4,6 +4,9 @@ A cache-coherent multicore memory system in SystemVerilog. Each core has a priva
 cache. The caches are kept coherent by a distributed MESI directory protocol that runs
 over a 2D-mesh network-on-chip. Simulated with Icarus Verilog, waveforms in GTKWave.
 
+**Timing:** the full 4-core design meets 100 MHz with +0.51 ns of slack on a Lattice ECP5-85F
+([details](docs/TIMING.md)).
+
 Waveforms are kept separately: [pictures](waves) | [step-by-step explanation](docs/WAVEFORMS.md)
 
 ## Architecture
@@ -13,8 +16,8 @@ Waveforms are kept separately: [pictures](waves) | [step-by-step explanation](do
 | Block | Details |
 |---|---|
 | Mesh | 2x2 by default; simulated at 2x1, 2x2, 4x2 and 4x4 |
-| Router | 5 ports, XY routing, 4-entry input FIFOs, round-robin arbitration with grant hold |
-| Packets | single flit, 156 bits, carries a whole 128-bit cache line |
+| Router | 5 ports, XY routing, 4 pipeline stages, 8-entry input FIFOs with early stop, round-robin arbitration |
+| Packets | single flit, 156 bits with a whole 128-bit cache line; 28 bits on the forward network, which carries no data |
 | L1 cache | direct-mapped, 16 sets x 16 bytes, write-back, write-allocate, 1 outstanding request, 1-entry write-back buffer |
 | Directory | full-map sharer vector, blocking, one slice per tile, lines interleaved by address |
 | Memory | 64 KB shared, split across the tiles |
@@ -45,7 +48,7 @@ data dropped), and a sharer can be invalidated while its own upgrade is pending.
 ```
 files.f                 RTL file list
 rtl/ccnoc_pkg.sv        types, message and state encodings
-rtl/sync_fifo.sv        FIFO
+rtl/sync_fifo.sv        FIFO with early stop
 rtl/rr_arbiter.sv       round-robin arbiter
 rtl/noc_router.sv       router
 rtl/noc_mesh.sv         mesh, one virtual network
@@ -59,6 +62,7 @@ waves/*.png             waveform pictures
 waves/coherence.gtkw    GTKWave signal layout
 docs/architecture.png        architecture diagram
 docs/WAVEFORMS.md            waveforms explained step by step
+docs/TIMING.md               clock speed, slack and how they were measured
 docs/REGRESSION_RESULTS.md   results as tables
 docs/regression_logs/        raw simulation logs
 ```
@@ -123,13 +127,13 @@ Measured by the testbench driver from request to response.
 
 | Access | Cycles |
 |---|---|
-| Load hit | 3 |
-| Load miss, home in the same tile | 10 |
-| Load miss, home 1 hop away | 12 |
-| Load miss, home 2 hops away | 14 |
-| Load miss, line modified in another cache | 14 |
-| Store upgrade, one other sharer | 17 |
-| Store miss, line exclusive in another cache | 18 |
+| Load hit | 4 |
+| Load miss, home in the same tile | 25 |
+| Load miss, home 1 hop away | 33 |
+| Load miss, home 2 hops away | 41 |
+| Load miss, line modified in another cache | 42 |
+| Store upgrade, one other sharer | 53 |
+| Store miss, line exclusive in another cache | 49 |
 
 ### Network under random load
 
@@ -137,14 +141,14 @@ Measured by the testbench driver from request to response.
 
 | Mesh | Packets | Average latency | Maximum latency |
 |---|---|---|---|
-| 2x2 | 2000 | 9.16 | 41 |
-| 4x2 | 4000 | 12.85 | 51 |
-| 4x4 | 8000 | 16.96 | 94 |
+| 2x2 | 2000 | 18.88 | 37 |
+| 4x2 | 4000 | 26.71 | 64 |
+| 4x4 | 8000 | 34.77 | 146 |
 
 ## Limitations
 
-- Verified by simulation only. It has not been synthesised, so there are no area or
-  frequency figures.
+- Timing is a place-and-route estimate for one FPGA, for the 2x2 size only. The design has
+  not been run on hardware.
 - The cores are testbench traffic generators, not processors.
 - Links are as wide as a full packet; there is no multi-flit wormhole switching.
 - Each directory slice handles one transaction at a time.

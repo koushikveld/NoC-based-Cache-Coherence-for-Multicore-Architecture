@@ -139,8 +139,8 @@ module tb_noc_cc;
       assign gm_la[gn]  = dut.g_node[gn].u_node.u_dir.rq.laddr;
       assign gm_src[gn] = dut.g_node[gn].u_node.u_dir.rq.src;
       // forward answered from the write-back buffer
-      assign cov_wbfwd[gn]  = dut.g_node[gn].u_node.u_l1.fwd_valid &&
-                              dut.g_node[gn].u_node.u_l1.fwd_ready &&
+      assign cov_wbfwd[gn]  = dut.g_node[gn].u_node.u_l1.f_send &&
+                              dut.g_node[gn].u_node.u_l1.f_last &&
                               dut.g_node[gn].u_node.u_l1.f.mtype != MSG_INV &&
                               dut.g_node[gn].u_node.u_l1.f_wb_hit;
       // PUT that lost its race at the directory
@@ -148,10 +148,10 @@ module tb_noc_cc;
                               dut.g_node[gn].u_node.u_dir.is_put &&
                               !dut.g_node[gn].u_node.u_dir.put_live;
       // S copy invalidated while its own upgrade is outstanding
-      assign cov_invupg[gn] = dut.g_node[gn].u_node.u_l1.fwd_valid &&
-                              dut.g_node[gn].u_node.u_l1.fwd_ready &&
+      assign cov_invupg[gn] = dut.g_node[gn].u_node.u_l1.f_send &&
                               dut.g_node[gn].u_node.u_l1.f.mtype == MSG_INV &&
-                              dut.g_node[gn].u_node.u_l1.cst >= 3'd3 &&
+                              (dut.g_node[gn].u_node.u_l1.cst == 4'd3 ||
+                               dut.g_node[gn].u_node.u_l1.cst == 4'd4) &&
                               dut.g_node[gn].u_node.u_l1.f_arr_hit &&
                               dut.g_node[gn].u_node.u_l1.f.laddr ==
                               dut.g_node[gn].u_node.u_l1.la_q;
@@ -193,7 +193,7 @@ module tb_noc_cc;
       wire [WORD_W-1:0] wdata  = creq_wdata[gn];
       wire              rvalid = cresp_valid[gn];
       wire [WORD_W-1:0] rdata  = cresp_rdata[gn];
-      wire [2:0] cst = dut.g_node[gn].u_node.u_l1.cst;
+      wire [3:0] cst = dut.g_node[gn].u_node.u_l1.cst;
       wire [3:0] dst = dut.g_node[gn].u_node.u_dir.st;
       wire [1:0] sA  = (tg_f[gn*L1_SETS+SA] === (A >> (OFF_W+IDX_W))) ?
                        st_f[gn*L1_SETS+SA] : ST_I;
@@ -202,10 +202,13 @@ module tb_noc_cc;
                             (creq_op[gn] == OP_STORE)  ? "STORE" :
                             (creq_op[gn] == OP_AMOADD) ? "AMOADD" : "AMOSWAP";
       wire [63:0] l1_fsm  = (cst == 0) ? "IDLE" : (cst == 1) ? "LOOKUP" : (cst == 2) ? "PUT" :
-                            (cst == 3) ? "REQ"  : "WAIT";
+                            (cst == 3) ? "REQ"  : (cst == 4) ? "WAIT"   : (cst == 5) ? "EXEC" :
+                            (cst == 6) ? "ALU"  : (cst == 7) ? "COMMIT" :
+                            (cst == 9) ? "MERGE" : "RETRY";
       wire [63:0] dir_fsm = (dst == 0) ? "INIT" : (dst == 1) ? "IDLE" : (dst == 2) ? "READ" :
                             (dst == 3) ? "EXEC" : (dst == 4) ? "INV"  : (dst == 5) ? "INVWAIT" :
-                            (dst == 6) ? "FWD"  : (dst == 7) ? "DATA" : (dst == 8) ? "WAIT" : "WBACK";
+                            (dst == 6) ? "FWD"  : (dst == 7) ? "DATA" : (dst == 8) ? "WAIT" :
+                            (dst == 9) ? "WBACK" : "LATCH";
       flit_t f0, f1, f2;
       assign f0 = dut.f0o[gn];
       assign f1 = dut.f1o[gn];

@@ -12,7 +12,7 @@ module noc_cc_top
   parameter int MESH_X     = 2,
   parameter int MESH_Y     = 2,
   parameter int L1_SETS    = 16,
-  parameter int FIFO_DEPTH = 4
+  parameter int FIFO_DEPTH = 8
 )(
   input  logic                                 clk,
   input  logic                                 rst_n,
@@ -42,12 +42,14 @@ module noc_cc_top
     .inj_valid(v0o), .inj_ready(r0o), .inj_flit(f0o),
     .ej_valid(v0i), .ej_ready(r0i), .ej_flit(f0i));
 
-  noc_mesh #(.MESH_X(MESH_X), .MESH_Y(MESH_Y), .FIFO_DEPTH(FIFO_DEPTH)) u_vn1_fwd (
+  // Forwards never carry data, so this network is only CTRL_W bits wide
+  logic [N-1:0][CTRL_W-1:0] c1o, c1i;
+  noc_mesh #(.MESH_X(MESH_X), .MESH_Y(MESH_Y), .FIFO_DEPTH(FIFO_DEPTH), .W(CTRL_W)) u_vn1_fwd (
     .clk(clk), .rst_n(rst_n),
-    .inj_valid(v1o), .inj_ready(r1o), .inj_flit(f1o),
-    .ej_valid(v1i), .ej_ready(r1i), .ej_flit(f1i));
+    .inj_valid(v1o), .inj_ready(r1o), .inj_flit(c1o),
+    .ej_valid(v1i), .ej_ready(r1i), .ej_flit(c1i));
 
-  noc_mesh #(.MESH_X(MESH_X), .MESH_Y(MESH_Y), .FIFO_DEPTH(FIFO_DEPTH)) u_vn2_rsp (
+  noc_mesh #(.MESH_X(MESH_X), .MESH_Y(MESH_Y), .FIFO_DEPTH(FIFO_DEPTH), .EJ_FIFO(0)) u_vn2_rsp (
     .clk(clk), .rst_n(rst_n),
     .inj_valid(v2o), .inj_ready(r2o), .inj_flit(f2o),
     .ej_valid(v2i), .ej_ready(r2i), .ej_flit(f2i));
@@ -55,6 +57,8 @@ module noc_cc_top
   genvar n;
   generate
     for (n = 0; n < N; n++) begin : g_node
+      assign c1o[n] = f1o[n][FLIT_W-1 -: CTRL_W];
+      assign f1i[n] = {c1i[n], {LINE_W{1'b0}}};
       cc_node #(.N_NODES(N), .NODE_ID(n), .L1_SETS(L1_SETS)) u_node (
         .clk(clk), .rst_n(rst_n), .init_done(node_init[n]),
         .creq_valid(creq_valid[n]), .creq_ready(creq_ready[n]),

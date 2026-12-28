@@ -10,7 +10,7 @@ All results below come from the simulation logs (Icarus Verilog 12). Click a run
 | Full system, 2 to 16 cores | 16 | ✅ 16 of 16 passed |
 | Bugs injected on purpose | 5 | ✅ 5 of 5 detected |
 
-The full-system runs made **173,099 checks** with **0 errors**.
+The full-system runs made **368,535 checks** with **0 errors**.
 
 ## Network tests
 
@@ -18,9 +18,9 @@ Random packets between all nodes. Every packet must arrive once, at the right no
 
 | Mesh | Sent | Received | Average latency (cycles) | Maximum latency (cycles) | Errors | Result |
 |---|---:|---:|---:|---:|---:|---|
-| [2x2](regression_logs/design/mesh_22.log) | 2,000 | 2,000 | 9.16 | 41 | 0 | ✅ Passed |
-| [4x2](regression_logs/design/mesh_42.log) | 4,000 | 4,000 | 12.85 | 51 | 0 | ✅ Passed |
-| [4x4](regression_logs/design/mesh_44.log) | 8,000 | 8,000 | 16.96 | 94 | 0 | ✅ Passed |
+| [2x2](regression_logs/design/mesh_22.log) | 2,000 | 2,000 | 18.88 | 37 | 0 | ✅ Passed |
+| [4x2](regression_logs/design/mesh_42.log) | 4,000 | 4,000 | 26.71 | 64 | 0 | ✅ Passed |
+| [4x4](regression_logs/design/mesh_44.log) | 8,000 | 8,000 | 34.77 | 146 | 0 | ✅ Passed |
 
 ## Full-system tests
 
@@ -28,43 +28,43 @@ Each run covers MESI transitions, an atomic counter, a spin lock, producer/consu
 
 | Run | Cores | L1 sets | Checks | Cycles | Counter | Lock count | Errors | Result |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| [2x1, seed 11](regression_logs/design/cc_2x1_s11.log) | 2 | 16 | 2,668 | 26,031 | 100 | 30 | 0 | ✅ Passed |
-| [2x1, seed 12](regression_logs/design/cc_2x1_s12.log) | 2 | 16 | 2,675 | 25,784 | 100 | 30 | 0 | ✅ Passed |
-| [2x2, seed 7](regression_logs/design/cc_2x2_sets4_s7.log) | 4 | 4 | 4,265 | 28,506 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 8](regression_logs/design/cc_2x2_sets4_s8.log) | 4 | 4 | 4,346 | 28,547 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 1](regression_logs/design/cc_2x2_s1.log) | 4 | 16 | 5,506 | 28,310 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 2](regression_logs/design/cc_2x2_s2.log) | 4 | 16 | 5,539 | 28,633 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 3](regression_logs/design/cc_2x2_s3.log) | 4 | 16 | 5,539 | 29,000 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 4](regression_logs/design/cc_2x2_s4.log) | 4 | 16 | 5,493 | 28,688 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 5](regression_logs/design/cc_2x2_s5.log) | 4 | 16 | 5,551 | 28,973 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 6](regression_logs/design/cc_2x2_s6.log) | 4 | 16 | 5,548 | 28,854 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 9](regression_logs/design/cc_2x2_sets64_s9.log) | 4 | 64 | 4,682 | 22,228 | 200 | 60 | 0 | ✅ Passed |
-| [2x2, seed 10](regression_logs/design/cc_2x2_sets64_s10.log) | 4 | 64 | 4,725 | 22,458 | 200 | 60 | 0 | ✅ Passed |
-| [4x2, seed 3](regression_logs/design/cc_4x2_s3.log) | 8 | 16 | 12,212 | 26,443 | 400 | 120 | 0 | ✅ Passed |
-| [4x2, seed 4](regression_logs/design/cc_4x2_s4.log) | 8 | 16 | 12,218 | 26,935 | 400 | 120 | 0 | ✅ Passed |
-| [4x4, seed 1](regression_logs/design/cc_4x4_s1.log) | 16 | 16 | 46,058 | 43,437 | 800 | 240 | 0 | ✅ Passed |
-| [4x4, seed 2](regression_logs/design/cc_4x4_s2.log) | 16 | 16 | 46,074 | 43,744 | 800 | 240 | 0 | ✅ Passed |
+| [2x1, seed 11](regression_logs/design/cc_2x1_s11.log) | 2 | 16 | 3,387 | 60,312 | 100 | 30 | 0 | ✅ Passed |
+| [2x1, seed 12](regression_logs/design/cc_2x1_s12.log) | 2 | 16 | 3,394 | 60,226 | 100 | 30 | 0 | ✅ Passed |
+| [2x2, seed 7](regression_logs/design/cc_2x2_sets4_s7.log) | 4 | 4 | 5,320 | 74,533 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 8](regression_logs/design/cc_2x2_sets4_s8.log) | 4 | 4 | 5,401 | 74,624 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 1](regression_logs/design/cc_2x2_s1.log) | 4 | 16 | 8,605 | 75,227 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 2](regression_logs/design/cc_2x2_s2.log) | 4 | 16 | 8,638 | 75,474 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 3](regression_logs/design/cc_2x2_s3.log) | 4 | 16 | 8,638 | 76,128 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 4](regression_logs/design/cc_2x2_s4.log) | 4 | 16 | 8,592 | 76,488 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 5](regression_logs/design/cc_2x2_s5.log) | 4 | 16 | 8,650 | 75,472 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 6](regression_logs/design/cc_2x2_s6.log) | 4 | 16 | 8,647 | 75,682 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 9](regression_logs/design/cc_2x2_sets64_s9.log) | 4 | 64 | 7,800 | 57,468 | 200 | 60 | 0 | ✅ Passed |
+| [2x2, seed 10](regression_logs/design/cc_2x2_sets64_s10.log) | 4 | 64 | 7,843 | 58,959 | 200 | 60 | 0 | ✅ Passed |
+| [4x2, seed 3](regression_logs/design/cc_4x2_s3.log) | 8 | 16 | 23,101 | 75,131 | 400 | 120 | 0 | ✅ Passed |
+| [4x2, seed 4](regression_logs/design/cc_4x2_s4.log) | 8 | 16 | 23,107 | 75,189 | 400 | 120 | 0 | ✅ Passed |
+| [4x4, seed 1](regression_logs/design/cc_4x4_s1.log) | 16 | 16 | 118,698 | 140,189 | 800 | 240 | 0 | ✅ Passed |
+| [4x4, seed 2](regression_logs/design/cc_4x4_s2.log) | 16 | 16 | 118,714 | 140,905 | 800 | 240 | 0 | ✅ Passed |
 
 ### Cache activity
 
 | Run | Hits | Misses | Upgrades | Invalidations | Cache-to-cache transfers |
 |---|---:|---:|---:|---:|---:|
-| 2x1, 16 sets, seed 11 | 1,211 | 2,013 | 99 | 176 | 360 |
-| 2x1, 16 sets, seed 12 | 1,219 | 2,000 | 103 | 191 | 362 |
-| 2x2, 4 sets, seed 7 | 1,781 | 3,324 | 134 | 802 | 959 |
-| 2x2, 4 sets, seed 8 | 1,781 | 3,322 | 147 | 811 | 916 |
-| 2x2, 16 sets, seed 1 | 3,045 | 3,280 | 157 | 873 | 959 |
-| 2x2, 16 sets, seed 2 | 3,056 | 3,260 | 160 | 918 | 962 |
-| 2x2, 16 sets, seed 3 | 3,063 | 3,287 | 149 | 861 | 938 |
-| 2x2, 16 sets, seed 4 | 3,055 | 3,252 | 176 | 931 | 1,001 |
-| 2x2, 16 sets, seed 5 | 3,042 | 3,304 | 158 | 853 | 989 |
-| 2x2, 16 sets, seed 6 | 3,101 | 3,269 | 141 | 861 | 943 |
-| 2x2, 64 sets, seed 9 | 2,967 | 2,312 | 138 | 617 | 695 |
-| 2x2, 64 sets, seed 10 | 2,915 | 2,367 | 139 | 668 | 735 |
-| 4x2, 16 sets, seed 3 | 10,266 | 2,482 | 205 | 1,262 | 977 |
-| 4x2, 16 sets, seed 4 | 10,277 | 2,476 | 205 | 1,224 | 979 |
-| 4x4, 16 sets, seed 1 | 43,560 | 2,919 | 357 | 1,998 | 1,228 |
-| 4x4, 16 sets, seed 2 | 43,568 | 2,912 | 360 | 1,983 | 1,205 |
+| 2x1, 16 sets, seed 11 | 1,932 | 2,006 | 104 | 177 | 367 |
+| 2x1, 16 sets, seed 12 | 1,943 | 1,996 | 102 | 191 | 373 |
+| 2x2, 4 sets, seed 7 | 2,862 | 3,299 | 133 | 802 | 946 |
+| 2x2, 4 sets, seed 8 | 2,859 | 3,303 | 143 | 758 | 940 |
+| 2x2, 16 sets, seed 1 | 6,195 | 3,233 | 153 | 880 | 980 |
+| 2x2, 16 sets, seed 2 | 6,198 | 3,221 | 156 | 893 | 943 |
+| 2x2, 16 sets, seed 3 | 6,191 | 3,256 | 151 | 859 | 966 |
+| 2x2, 16 sets, seed 4 | 6,196 | 3,227 | 159 | 883 | 976 |
+| 2x2, 16 sets, seed 5 | 6,184 | 3,274 | 145 | 841 | 972 |
+| 2x2, 16 sets, seed 6 | 6,217 | 3,249 | 144 | 855 | 961 |
+| 2x2, 64 sets, seed 9 | 6,123 | 2,286 | 126 | 642 | 681 |
+| 2x2, 64 sets, seed 10 | 6,059 | 2,348 | 132 | 681 | 742 |
+| 4x2, 16 sets, seed 3 | 21,200 | 2,435 | 207 | 1,189 | 988 |
+| 4x2, 16 sets, seed 4 | 21,207 | 2,432 | 208 | 1,173 | 986 |
+| 4x4, 16 sets, seed 1 | 116,062 | 3,042 | 372 | 2,145 | 1,202 |
+| 4x4, 16 sets, seed 2 | 116,066 | 3,037 | 377 | 2,113 | 1,199 |
 
 ### Rare race conditions reached
 
@@ -72,22 +72,22 @@ How often each run hit the difficult timing cases in the protocol.
 
 | Run | Forward served during eviction | Late eviction at directory | Invalidated during upgrade |
 |---|---:|---:|---:|
-| 2x1, 16 sets, seed 11 | 26 | 26 | 0 |
-| 2x1, 16 sets, seed 12 | 24 | 24 | 0 |
-| 2x2, 4 sets, seed 7 | 162 | 162 | 4 |
-| 2x2, 4 sets, seed 8 | 158 | 158 | 6 |
-| 2x2, 16 sets, seed 1 | 88 | 88 | 5 |
-| 2x2, 16 sets, seed 2 | 96 | 96 | 3 |
-| 2x2, 16 sets, seed 3 | 84 | 84 | 6 |
-| 2x2, 16 sets, seed 4 | 107 | 107 | 8 |
-| 2x2, 16 sets, seed 5 | 89 | 89 | 6 |
-| 2x2, 16 sets, seed 6 | 93 | 93 | 6 |
-| 2x2, 64 sets, seed 9 | 73 | 73 | 6 |
-| 2x2, 64 sets, seed 10 | 69 | 69 | 4 |
-| 4x2, 16 sets, seed 3 | 84 | 84 | 21 |
-| 4x2, 16 sets, seed 4 | 74 | 74 | 24 |
-| 4x4, 16 sets, seed 1 | 55 | 55 | 143 |
-| 4x4, 16 sets, seed 2 | 61 | 61 | 145 |
+| 2x1, 16 sets, seed 11 | 33 | 33 | 0 |
+| 2x1, 16 sets, seed 12 | 42 | 42 | 0 |
+| 2x2, 4 sets, seed 7 | 184 | 184 | 19 |
+| 2x2, 4 sets, seed 8 | 204 | 204 | 19 |
+| 2x2, 16 sets, seed 1 | 133 | 133 | 19 |
+| 2x2, 16 sets, seed 2 | 128 | 128 | 19 |
+| 2x2, 16 sets, seed 3 | 135 | 135 | 19 |
+| 2x2, 16 sets, seed 4 | 136 | 136 | 21 |
+| 2x2, 16 sets, seed 5 | 123 | 123 | 23 |
+| 2x2, 16 sets, seed 6 | 136 | 136 | 21 |
+| 2x2, 64 sets, seed 9 | 85 | 85 | 19 |
+| 2x2, 64 sets, seed 10 | 91 | 91 | 20 |
+| 4x2, 16 sets, seed 3 | 102 | 102 | 77 |
+| 4x2, 16 sets, seed 4 | 98 | 98 | 75 |
+| 4x4, 16 sets, seed 1 | 59 | 59 | 189 |
+| 4x4, 16 sets, seed 2 | 62 | 62 | 194 |
 
 ## Injected-bug tests
 
@@ -95,8 +95,8 @@ Each run uses a design that is **broken on purpose**. Errors are expected here: 
 
 | Run | Bug added | First error reported | Result |
 |---|---|---|---|
-| [INV_IGNORED](regression_logs/fault_injection/bug_INV_IGNORED.log) | A cache ignores an invalidation | `ERROR 10820000 GRANT: directory 0 grants M on line 100, core 0 still holds it` | ✅ Detected |
-| [NO_ACK_WAIT](regression_logs/fault_injection/bug_NO_ACK_WAIT.log) | Write permission is given before other copies are gone | `ERROR 25010000 GRANT: directory 1 grants M on line 021, core 2 still holds it` | ✅ Detected |
-| [NO_DOWNGRADE](regression_logs/fault_injection/bug_NO_DOWNGRADE.log) | An owner keeps its copy as owned after sharing it | `ERROR 10610000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1` | ✅ Detected |
-| [STALE_PUT](regression_logs/fault_injection/bug_STALE_PUT.log) | An outdated eviction is treated as current | `ERROR 92500000 GRANT: directory 0 grants M on line 020, core 1 still holds it` | ✅ Detected |
-| [WB_DATA_LOST](regression_logs/fault_injection/bug_WB_DATA_LOST.log) | Written-back data never reaches memory | `ERROR 11095000 core 0 op 2 addr 1000: got 00000000 expected 00001111` | ✅ Detected |
+| [INV_IGNORED](regression_logs/fault_injection/bug_INV_IGNORED.log) | A cache ignores an invalidation | `ERROR 11630000 GRANT: directory 0 grants M on line 100, core 0 still holds it` | ✅ Detected |
+| [NO_ACK_WAIT](regression_logs/fault_injection/bug_NO_ACK_WAIT.log) | Write permission is given before other copies are gone | `ERROR 11390000 GRANT: directory 0 grants M on line 100, core 0 still holds it` | ✅ Detected |
+| [NO_DOWNGRADE](regression_logs/fault_injection/bug_NO_DOWNGRADE.log) | An owner keeps its copy as owned after sharing it | `ERROR 11080000 SWMR: set 0 tag 10 core 0 state 3, core 1 state 1` | ✅ Detected |
+| [STALE_PUT](regression_logs/fault_injection/bug_STALE_PUT.log) | An outdated eviction is treated as current | `ERROR 216970000 SWMR: set 1 tag 05 core 0 state 2, core 1 state 3` | ✅ Detected |
+| [WB_DATA_LOST](regression_logs/fault_injection/bug_WB_DATA_LOST.log) | Written-back data never reaches memory | `ERROR 12415000 core 0 op 2 addr 1000: got 00000000 expected 00001111` | ✅ Detected |

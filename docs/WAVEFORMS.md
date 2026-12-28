@@ -5,6 +5,8 @@ one memory line, address `0x1000`, whose home directory is in tile 0.
 
 **M** = modified, **E** = exclusive, **S** = shared, **I** = invalid.
 Tile 0's response row shows messages from both its cache and its directory.
+Pictures 2 to 4 are split into rows that continue from one to the next. A label ending in `+`
+is cut short (`INV_A+` is `INV_ACK`). Read data counts only while the response signal is high.
 
 ## 1. Overview
 

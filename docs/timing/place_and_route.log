@@ -1,0 +1,278 @@
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:     26815/83640    32%
+Info:         logic LUTs:  15295/83640    18%
+Info:         carry LUTs:    192/83640     0%
+Info:           RAM LUTs:   7552/10455    72%
+Info:          RAMW LUTs:   3776/20910    18%
+
+Info:      Total DFFs:     16284/83640    19%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     13227 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info: Checksum: 0xfb5d9a6a
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       0/    365     0%
+Info: 	                DCCA:       0/     56     0%
+Info: 	              DP16KD:      36/    208    17%
+Info: 	          MULT18X18D:       0/    156     0%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	                 GND:       1/      1   100%
+Info: 	          TRELLIS_FF:   16284/  83640    19%
+Info: 	                 VCC:       1/      1   100%
+Info: 	        TRELLIS_COMB:   26863/  83640    32%
+Info: 	        TRELLIS_RAMW:    1888/  10455    18%
+
+Info: Placed 2 cells based on constraints.
+Info: Creating initial analytic placement for 19186 cells, random placement wirelen = 2410389.
+Info:     at initial placer iter 0, wirelen = 465
+Info:     at initial placer iter 1, wirelen = 1424
+Info:     at initial placer iter 2, wirelen = 931
+Info:     at initial placer iter 3, wirelen = 1383
+Info: Running main analytical placer, max placement attempts per cell = 253946916.
+Info:     at iteration #1, type ALL: wirelen solved = 939, spread = 598398, legal = 601640; time = 1.64s
+Info:     at iteration #2, type ALL: wirelen solved = 56460, spread = 243526, legal = 255633; time = 1.86s
+Info:     at iteration #3, type ALL: wirelen solved = 95955, spread = 217295, legal = 229052; time = 1.96s
+Info:     at iteration #4, type ALL: wirelen solved = 119443, spread = 208830, legal = 218330; time = 1.66s
+Info:     at iteration #5, type ALL: wirelen solved = 130165, spread = 202790, legal = 211684; time = 1.58s
+Info:     at iteration #6, type ALL: wirelen solved = 137095, spread = 198057, legal = 207294; time = 1.47s
+Info:     at iteration #7, type ALL: wirelen solved = 141825, spread = 194700, legal = 205369; time = 1.45s
+Info:     at iteration #8, type ALL: wirelen solved = 145496, spread = 193336, legal = 202899; time = 1.45s
+Info:     at iteration #9, type ALL: wirelen solved = 147883, spread = 191438, legal = 200931; time = 1.65s
+Info:     at iteration #10, type ALL: wirelen solved = 149532, spread = 190817, legal = 199096; time = 1.61s
+Info:     at iteration #11, type ALL: wirelen solved = 151096, spread = 190433, legal = 200633; time = 1.47s
+Info:     at iteration #12, type ALL: wirelen solved = 152732, spread = 189055, legal = 197162; time = 1.50s
+Info:     at iteration #13, type ALL: wirelen solved = 153568, spread = 188412, legal = 200939; time = 1.52s
+Info:     at iteration #14, type ALL: wirelen solved = 154217, spread = 187900, legal = 197176; time = 1.65s
+Info:     at iteration #15, type ALL: wirelen solved = 154863, spread = 187663, legal = 199880; time = 1.56s
+Info:     at iteration #16, type ALL: wirelen solved = 155840, spread = 187248, legal = 193524; time = 1.51s
+Info: HeAP Placer Time: 42.35s
+Info:   of which solving equations: 22.20s
+Info:   of which spreading cells: 4.37s
+Info:   of which strict legalisation: 2.50s
+Info: Running parallel refinement with 2 threads.
+Info:   at iteration #1: temp = 0.000000, timing cost = 5211, wirelen = 193524
+Info:   at iteration #5: temp = 0.000000, timing cost = 1101, wirelen = 188399
+Info:   at iteration #10: temp = 0.000000, timing cost = 2789, wirelen = 184717
+Info:   at iteration #15: temp = 0.000000, timing cost = 2424, wirelen = 181098
+Info: Placement refine time 80.92s
+
+Info: Estimated post-place max frequency for clock 'clk': 79.02 MHz (FAIL at 118.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 101 endpoint(s)
+Info:          + represents [1,101) endpoint(s)
+Info: [ -4181,  -3586) |+
+Info: [ -3586,  -2991) |+
+Info: [ -2991,  -2396) |+
+Info: [ -2396,  -1801) |+
+Info: [ -1801,  -1206) |*+
+Info: [ -1206,   -611) |*****+
+Info: [  -611,    -16) |************+
+Info: [   -16,    579) |*******************+
+Info: [   579,   1174) |*********************************+
+Info: [  1174,   1769) |*********************************************+
+Info: [  1769,   2364) |**********************************************************+
+Info: [  2364,   2959) |********************************************************+
+Info: [  2959,   3554) |************************************************************ 
+Info: [  3554,   4149) |************************************************+
+Info: [  4149,   4744) |********************************************+
+Info: [  4744,   5339) |*******************************************+
+Info: [  5339,   5934) |*************************************+
+Info: [  5934,   6529) |***********************************************+
+Info: [  6529,   7124) |************************************************+
+Info: [  7124,   7719) |***********+
+Info: Routing globals...
+Info: Running router2...
+Info: Setting up routing resources...
+Info: Running main router loop...
+Info:     iter=1 wires=539234 overused=823 overuse=824 archfail=NA
+Info:     iter=2 wires=540808 overused=258 overuse=258 archfail=NA
+Info:     iter=3 wires=541137 overused=69 overuse=69 archfail=NA
+Info:     iter=4 wires=541217 overused=36 overuse=36 archfail=NA
+Info:     iter=5 wires=541261 overused=16 overuse=16 archfail=NA
+Info:     iter=6 wires=541271 overused=10 overuse=10 archfail=NA
+Info:     iter=7 wires=541275 overused=4 overuse=4 archfail=NA
+Info:     iter=8 wires=541280 overused=2 overuse=2 archfail=NA
+Info:     iter=9 wires=541284 overused=2 overuse=2 archfail=NA
+Info:     iter=10 wires=541292 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 3560 arcs, TNS=-2643.02ns, WNS=-3.91ns
+Info:     iter=11 wires=541838 overused=419 overuse=419 archfail=NA
+Info:     iter=12 wires=542398 overused=161 overuse=161 archfail=NA
+Info:     iter=13 wires=542497 overused=72 overuse=72 archfail=NA
+Info:     iter=14 wires=542559 overused=18 overuse=18 archfail=NA
+Info:     iter=15 wires=542566 overused=2 overuse=2 archfail=NA
+Info:     iter=16 wires=542569 overused=1 overuse=1 archfail=NA
+Info:     iter=17 wires=542573 overused=1 overuse=1 archfail=NA
+Info:     iter=18 wires=542573 overused=1 overuse=1 archfail=NA
+Info:     iter=19 wires=542577 overused=1 overuse=1 archfail=NA
+Info:     iter=20 wires=542581 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 809 arcs, TNS=-337.16ns, WNS=-2.29ns
+Info:     iter=21 wires=542817 overused=133 overuse=133 archfail=NA
+Info:     iter=22 wires=542839 overused=76 overuse=76 archfail=NA
+Info:     iter=23 wires=542906 overused=26 overuse=26 archfail=NA
+Info:     iter=24 wires=542958 overused=6 overuse=6 archfail=NA
+Info:     iter=25 wires=542963 overused=2 overuse=2 archfail=NA
+Info:     iter=26 wires=542964 overused=1 overuse=1 archfail=NA
+Info:     iter=27 wires=542968 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 438 arcs, TNS=-188.06ns, WNS=-2.96ns
+Info:     iter=28 wires=543018 overused=35 overuse=35 archfail=NA
+Info:     iter=29 wires=542989 overused=7 overuse=7 archfail=NA
+Info:     iter=30 wires=543001 overused=8 overuse=8 archfail=NA
+Info:     iter=31 wires=543007 overused=1 overuse=1 archfail=NA
+Info:     iter=32 wires=543009 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 382 arcs, TNS=-149.87ns, WNS=-2.45ns
+Info:     iter=33 wires=543074 overused=34 overuse=34 archfail=NA
+Info:     iter=34 wires=543094 overused=8 overuse=8 archfail=NA
+Info:     iter=35 wires=543095 overused=2 overuse=2 archfail=NA
+Info:     iter=36 wires=543098 overused=1 overuse=1 archfail=NA
+Info:     iter=37 wires=543104 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 299 arcs, TNS=-89.19ns, WNS=-1.25ns
+Info:     iter=38 wires=543228 overused=98 overuse=98 archfail=NA
+Info:     iter=39 wires=543257 overused=67 overuse=67 archfail=NA
+Info:     iter=40 wires=543345 overused=25 overuse=25 archfail=NA
+Info:     iter=41 wires=543319 overused=5 overuse=5 archfail=NA
+Info:     iter=42 wires=543325 overused=20 overuse=20 archfail=NA
+Info:     iter=43 wires=543339 overused=3 overuse=3 archfail=NA
+Info:     iter=44 wires=543341 overused=1 overuse=1 archfail=NA
+Info:     iter=45 wires=543343 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 326 arcs, TNS=-129.17ns, WNS=-1.53ns
+Info:     iter=46 wires=543502 overused=87 overuse=87 archfail=NA
+Info:     iter=47 wires=543529 overused=114 overuse=114 archfail=NA
+Info:     iter=48 wires=543615 overused=38 overuse=38 archfail=NA
+Info:     iter=49 wires=543649 overused=15 overuse=15 archfail=NA
+Info:     iter=50 wires=543676 overused=10 overuse=10 archfail=NA
+Info:     iter=51 wires=543682 overused=7 overuse=7 archfail=NA
+Info:     iter=52 wires=543680 overused=7 overuse=7 archfail=NA
+Info:     iter=53 wires=543690 overused=4 overuse=4 archfail=NA
+Info:     iter=54 wires=543694 overused=2 overuse=2 archfail=NA
+Info:     iter=55 wires=543698 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 363 arcs, TNS=-158.37ns, WNS=-1.50ns
+Info:     iter=56 wires=543809 overused=80 overuse=80 archfail=NA
+Info:     iter=57 wires=543783 overused=44 overuse=44 archfail=NA
+Info:     iter=58 wires=543844 overused=32 overuse=32 archfail=NA
+Info:     iter=59 wires=543869 overused=11 overuse=11 archfail=NA
+Info:     iter=60 wires=543882 overused=3 overuse=3 archfail=NA
+Info:     iter=61 wires=543890 overused=1 overuse=1 archfail=NA
+Info:     iter=62 wires=543888 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 253 arcs, TNS=-103.07ns, WNS=-1.25ns
+Info:     iter=63 wires=543995 overused=72 overuse=72 archfail=NA
+Info:     iter=64 wires=543930 overused=27 overuse=27 archfail=NA
+Info:     iter=65 wires=543950 overused=12 overuse=12 archfail=NA
+Info:     iter=66 wires=543946 overused=5 overuse=5 archfail=NA
+Info:     iter=67 wires=543949 overused=4 overuse=4 archfail=NA
+Info:     iter=68 wires=543960 overused=1 overuse=1 archfail=NA
+Info:     iter=69 wires=543961 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 183 arcs, TNS=-54.37ns, WNS=-0.88ns
+Info:     iter=70 wires=544032 overused=60 overuse=60 archfail=NA
+Info:     iter=71 wires=544055 overused=19 overuse=19 archfail=NA
+Info:     iter=72 wires=544064 overused=9 overuse=9 archfail=NA
+Info:     iter=73 wires=544080 overused=4 overuse=4 archfail=NA
+Info:     iter=74 wires=544076 overused=1 overuse=1 archfail=NA
+Info:     iter=75 wires=544076 overused=0 overuse=0 archfail=NA
+Info:         timing-driven ripup ripped up 137 arcs, TNS=-42.65ns, WNS=-0.88ns
+Info:     iter=76 wires=544106 overused=22 overuse=22 archfail=NA
+Info:     iter=77 wires=544078 overused=2 overuse=2 archfail=NA
+Info:     iter=78 wires=544077 overused=2 overuse=2 archfail=NA
+Info:     iter=79 wires=544099 overused=3 overuse=3 archfail=NA
+Info:     iter=80 wires=544081 overused=5 overuse=5 archfail=NA
+Info:     iter=81 wires=544078 overused=0 overuse=0 archfail=0
+Info: Checksum: 0xc7944d02
+Info: Router2 time 268.52s
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source g_node[1].u_node.u_l1.c_match_LUT4_C_Z_LUT4_B_Z_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_CE_TRELLIS_FF_DI_Q_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_CE_LUT4_D_Z_TRELLIS_FF_DI_1_Q_TRELLIS_FF_Q.Q
+Info:    routing  2.52  3.05 Net g_node[1].u_node.u_l1.c_match_LUT4_C_Z_LUT4_B_Z_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_CE_TRELLIS_FF_DI_Q_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_CE_LUT4_D_Z_TRELLIS_FF_DI_1_Q[2] (55,21) -> (74,5)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_1_Z_TRELLIS_FF_DI_Q_LUT4_Z.C
+Info:                          Defined in:
+Info:                               ~/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.28 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_1_Z_TRELLIS_FF_DI_Q_LUT4_Z.F
+Info:    routing  0.71  3.99 Net u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_1_Z_TRELLIS_FF_DI_Q[6] (74,5) -> (75,4)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_Z_TRELLIS_FF_CE_Q_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               ~/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  4.25 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_Z_TRELLIS_FF_CE_Q_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.67  4.92 Net u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_Z_TRELLIS_FF_CE_1_Q[4] (75,4) -> (75,3)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_B_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               ~/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  5.18 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_B_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  5.18 Net u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_B_TRELLIS_FF_DI_Q_L6MUX21_Z_D1 (75,3) -> (75,3)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_B_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               ~/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  5.42 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z_LUT4_D_B_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.72  6.13 Net u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_LUT4_C_D_LUT4_Z_B_LUT4_B_Z[1] (75,3) -> (76,4)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               ~/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  6.39 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.99  7.38 Net u_vn0_req.g_y[0].g_x[1].u_router.g_in[0].hr_LUT4_D_Z_TRELLIS_FF_Q_1_CE_LUT4_Z_C_LUT4_D_Z[6] (76,4) -> (76,8)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[4].u_fifo.mem.0.0_RAD_LUT4_D_Z_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               ~/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  7.63 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[4].u_fifo.mem.0.0_RAD_LUT4_D_Z_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.86  9.49 Net u_vn0_req.g_y[0].g_x[1].u_router.g_in[4].u_fifo.mem.0.0_RAD_LUT4_D_Z_TRELLIS_FF_Q_DI (76,8) -> (58,13)
+Info:                          Sink u_vn0_req.g_y[0].g_x[1].u_router.g_in[4].u_fifo.mem.0.0_RAD_LUT4_D_Z_TRELLIS_FF_Q.M
+Info:      setup  0.00  9.49 Source u_vn0_req.g_y[0].g_x[1].u_router.g_in[4].u_fifo.mem.0.0_RAD_LUT4_D_Z_TRELLIS_FF_Q.M
+Info: 2.03 ns logic, 7.46 ns routing
+
+Warning: Max frequency for clock 'clk': 105.37 MHz (FAIL at 118.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 91 endpoint(s)
+Info:          + represents [1,91) endpoint(s)
+Info: [ -1016,   -588) |+
+Info: [  -588,   -160) |+
+Info: [  -160,    268) |*******+
+Info: [   268,    696) |**************+
+Info: [   696,   1124) |********************+
+Info: [  1124,   1552) |***********************+
+Info: [  1552,   1980) |****************************+
+Info: [  1980,   2408) |*******************************+
+Info: [  2408,   2836) |****************************************+
+Info: [  2836,   3264) |*******************************************+
+Info: [  3264,   3692) |*************************************************+
+Info: [  3692,   4120) |****************************************************+
+Info: [  4120,   4548) |***********************************************+
+Info: [  4548,   4976) |******************************************+
+Info: [  4976,   5404) |*************************************+
+Info: [  5404,   5832) |*********************************+
+Info: [  5832,   6260) |***********************************+
+Info: [  6260,   6688) |**********************************************+
+Info: [  6688,   7116) |************************************************************ 
+Info: [  7116,   7544) |**************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

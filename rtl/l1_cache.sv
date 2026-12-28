@@ -53,16 +53,26 @@ module l1_cache
   localparam int TAG_W = LADDR_W - IDX_W;
   localparam int HM_W  = $clog2(N_NODES);
 
-  localparam logic [2:0] C_IDLE   = 3'd0;
-  localparam logic [2:0] C_LOOKUP = 3'd1;
-  localparam logic [2:0] C_PUT    = 3'd2;
-  localparam logic [2:0] C_REQ    = 3'd3;
-  localparam logic [2:0] C_WAIT   = 3'd4;
+  // Core pipeline
+  //   load hit      LOOKUP -> EXEC
+  //   store/AMO hit LOOKUP -> EXEC -> ALU -> MERGE -> COMMIT
+  //   miss          LOOKUP -> EXEC -> [PUT] -> REQ -> WAIT -> [ALU -> MERGE] -> COMMIT
+  localparam logic [3:0] C_IDLE   = 4'd0;
+  localparam logic [3:0] C_LOOKUP = 4'd1;
+  localparam logic [3:0] C_PUT    = 4'd2;
+  localparam logic [3:0] C_REQ    = 4'd3;
+  localparam logic [3:0] C_WAIT   = 4'd4;
+  localparam logic [3:0] C_EXEC   = 4'd5;
+  localparam logic [3:0] C_ALU    = 4'd6;
+  localparam logic [3:0] C_COMMIT = 4'd7;
+  localparam logic [3:0] C_RETRY  = 4'd8;
+  localparam logic [3:0] C_MERGE  = 4'd9;
 
-  function automatic logic [ID_W-1:0] home_of(input logic [LADDR_W-1:0] la);
-    home_of = '0;
-    home_of[HM_W-1:0] = la[HM_W-1:0];
-  endfunction
+  // Forward pipeline: accept -> read arrays -> pick the data source -> send
+  localparam logic [1:0] F_IDLE = 2'd0;
+  localparam logic [1:0] F_READ = 2'd1;
+  localparam logic [1:0] F_SEND = 2'd2;
+  localparam logic [1:0] F_PICK = 2'd3;
 
   // ---- storage -----------------------------------------------------------
   logic [1:0]        state_q [0:SETS-1];
@@ -70,7 +80,7 @@ module l1_cache
   logic [LINE_W-1:0] data_q  [0:SETS-1];
 
   // ---- latched core request ----------------------------------------------
-  logic [2:0]         cst;
+  logic [3:0]         cst;
   logic [1:0]         op_q;
   logic [LADDR_W-1:0] la_q;
   logic [1:0]         word_q;
@@ -86,44 +96,62 @@ module l1_cache
   logic [1:0]         fill_state;
   logic [LINE_W-1:0]  fill_data;
 
-  // ---- core lookup ----------------------------------------------------------
+  // Home node of the current request and of the line being evicted
+  wire [ID_W-1:0] home_c  = {{(ID_W-HM_W){1'b0}}, la_q[HM_W-1:0]};
+  wire [ID_W-1:0] home_wb = {{(ID_W-HM_W){1'b0}}, wb_laddr[HM_W-1:0]};
+
+  // ---- core lookup, stage 1 (C_LOOKUP): read arrays, compare the tag ---------
   wire [IDX_W-1:0]  c_idx   = la_q[IDX_W-1:0];
   wire [TAG_W-1:0]  c_tag   = la_q[LADDR_W-1:IDX_W];
-  wire [1:0]        c_state = state_q[c_idx];
-  wire [TAG_W-1:0]  c_vtag  = tag_q[c_idx];
-  wire [LINE_W-1:0] c_line  = data_q[c_idx];
-  wire              c_match = (c_state != ST_I) && (c_vtag == c_tag);
   wire              c_write = (op_q != OP_LOAD);
-  wire              c_hit   = c_match && (!c_write || c_state != ST_S);
-  wire              c_owned_victim = (c_state == ST_E || c_state == ST_M) && !c_match;
 
-  // ---- forward lookup --------------------------------------------------------
-  flit_t f;
-  assign f = fwd_flit;
-  wire [IDX_W-1:0]  f_idx     = f.laddr[IDX_W-1:0];
-  wire              f_arr_hit = (state_q[f_idx] != ST_I) &&
-                                (tag_q[f_idx] == f.laddr[LADDR_W-1:IDX_W]);
-  wire              f_wb_hit  = wb_valid && (wb_laddr == f.laddr);
-  wire [LINE_W-1:0] f_line    = f_arr_hit ? data_q[f_idx] : wb_data;
-  logic             f_phase;    // FWD_GETS sends two messages
+  // ---- stage 2 (C_EXEC): act on the registered lookup result ------------------
+  logic [1:0]        c_state;
+  logic [TAG_W-1:0]  c_vtag;
+  logic [LINE_W-1:0] c_line;
+  logic              c_match;
+  wire               c_hit   = c_match && (!c_write || c_state != ST_S);
+  wire               c_owned_victim = (c_state == ST_E || c_state == ST_M) && !c_match;
+
+  // ---- forward pipeline --------------------------------------------------------
+  // Forwards and array updates exclude each other: a forward is accepted only
+  // while the core side is not between a lookup (or fill) and its commit, and
+  // no lookup or fill starts while a forward is active. Neither side therefore
+  // acts on stale array data. The core-side window is short and bounded, and a
+  // lookup blocked by the write-back buffer passes through C_RETRY, where a
+  // forward can enter, so neither side can starve the other.
+  logic [1:0]        fst;
+  flit_t             f;            // accepted forward
+  logic              f_arr_hit, f_wb_hit;
+  logic [LINE_W-1:0] f_line;
+  logic              f_phase;      // FWD_GETS sends two messages
+  wire [IDX_W-1:0]   f_idx = f.laddr[IDX_W-1:0];
 
   flit_t ri;
   assign ri = rspi_flit;
 
-  wire slot_free = !rspo_valid || rspo_ready;
-  assign fwd_ready = fwd_valid && slot_free && (f.mtype != MSG_FWD_GETS || f_phase);
+  wire   slot_free = rspo_ready;   // registered in the tile's output stage
+  wire   f_busy    = (fst != F_IDLE);
+  wire   f_send    = (fst == F_SEND) && slot_free;
+  wire   f_last    = (f.mtype != MSG_FWD_GETS) || f_phase;
+  assign fwd_ready = (fst == F_IDLE) &&
+                     (cst == C_IDLE || cst == C_RETRY || cst == C_PUT || cst == C_REQ ||
+                      (cst == C_WAIT && !fill_valid));
 
   // ---- execute an operation on a line ------------------------------------------
-  wire               do_fill  = (cst == C_WAIT) && fill_valid && !fwd_valid && slot_free;
-  wire               do_hit   = (cst == C_LOOKUP) && !fwd_valid && c_hit;
-  wire [LINE_W-1:0]  x_line   = do_fill ? fill_data : c_line;
-  wire [WORD_W-1:0]  x_old    = x_line[word_q*WORD_W +: WORD_W];
-  wire [WORD_W-1:0]  x_new    = (op_q == OP_AMOADD) ? (x_old + wdata_q) : wdata_q;
-  logic [LINE_W-1:0] x_merged;
-  always_comb begin
-    x_merged = x_line;
-    if (c_write) x_merged[word_q*WORD_W +: WORD_W] = x_new;
-  end
+  // The word is selected in EXEC or WAIT, modified in ALU, put back
+  // into the line in MERGE; the line is written in COMMIT.
+  logic              s_fill;       // take the word from the fill, not the array
+  logic              x_load;       // load the operand registers. Stays set one
+                                   // cycle longer, which reloads the same values
+  logic [3:0]        x_merge;      // word to replace, one-hot, set in MERGE
+  logic              x_fill;       // this operation completes a miss
+  logic [LINE_W-1:0] x_line;       // line being updated
+  logic [WORD_W-1:0] x_old;        // word before the operation
+  logic [WORD_W-1:0] x_new;        // word after the operation
+  wire               do_commit = (cst == C_COMMIT) && (!x_fill || slot_free);
+  wire [LINE_W-1:0]  s_line    = s_fill ? fill_data : c_line;
+  wire [WORD_W-1:0]  s_word    = s_line[word_q*WORD_W +: WORD_W];
 
   assign creq_ready = (cst == C_IDLE);
 
@@ -133,13 +161,13 @@ module l1_cache
     rq = '0;
     rq.src = ID_W'(NODE_ID);
     rq.req = ID_W'(NODE_ID);
+    rq.data = wb_data;               // only a PUTM uses it
     if (cst == C_PUT) begin
-      rq.dst   = home_of(wb_laddr);
+      rq.dst   = home_wb;
       rq.mtype = wb_dirty ? MSG_PUTM : MSG_PUTE;
       rq.laddr = wb_laddr;
-      rq.data  = wb_data;
     end else begin
-      rq.dst   = home_of(la_q);
+      rq.dst   = home_c;
       rq.mtype = c_write ? MSG_GETM : MSG_GETS;
       rq.laddr = la_q;
     end
@@ -149,13 +177,11 @@ module l1_cache
 
   // ---- response composer ------------------------------------------------------------
   flit_t ro_n;
-  logic  ro_load;
   always_comb begin
     ro_n     = '0;
     ro_n.src = ID_W'(NODE_ID);
-    ro_load  = 1'b0;
-    if (fwd_valid) begin
-      ro_load    = slot_free;
+    ro_n.data = f_line;              // ignored in INV_ACK and UNBLOCK
+    if (fst == F_SEND) begin
       ro_n.laddr = f.laddr;
       ro_n.req   = f.req;
       ro_n.dst   = f.src;
@@ -163,10 +189,8 @@ module l1_cache
         MSG_FWD_GETM: begin
           ro_n.dst   = f.req;
           ro_n.mtype = MSG_DATA_M;
-          ro_n.data  = f_line;
         end
         MSG_FWD_GETS: begin
-          ro_n.data = f_line;
           if (!f_phase) begin
             ro_n.dst   = f.req;
             ro_n.mtype = MSG_DATA_S;
@@ -176,14 +200,15 @@ module l1_cache
         end
         default: ro_n.mtype = MSG_INV_ACK;
       endcase
-    end else if (do_fill) begin
-      ro_load    = 1'b1;
-      ro_n.dst   = home_of(la_q);
+    end else begin
+      ro_n.dst   = home_c;
       ro_n.req   = ID_W'(NODE_ID);
       ro_n.mtype = MSG_UNBLOCK;
       ro_n.laddr = la_q;
     end
   end
+  assign rspo_valid = (fst == F_SEND) || (cst == C_COMMIT && x_fill);
+  assign rspo_flit  = ro_n;
 
   // ---- sequential ---------------------------------------------------------------------
   integer s;
@@ -200,23 +225,14 @@ module l1_cache
       wb_laddr    <= '0;
       fill_valid  <= 1'b0;
       fill_state  <= ST_I;
+      x_fill      <= 1'b0;
       f_phase     <= 1'b0;
-      rspo_valid  <= 1'b0;
-      rspo_flit   <= '0;
+      fst         <= F_IDLE;
       cresp_valid <= 1'b0;
-      cresp_rdata <= '0;
       {ev_hit, ev_miss, ev_upgrade, ev_evict, ev_inv, ev_c2c} <= '0;
     end else begin
       cresp_valid <= 1'b0;
       {ev_hit, ev_miss, ev_upgrade, ev_evict, ev_inv, ev_c2c} <= '0;
-
-      // response output register
-      if (ro_load) begin
-        rspo_valid <= 1'b1;
-        rspo_flit  <= ro_n;
-      end else if (rspo_ready) begin
-        rspo_valid <= 1'b0;
-      end
 
       // incoming responses, never back-pressured
       if (rspi_valid) begin
@@ -230,7 +246,13 @@ module l1_cache
       end
 
       // directory forwards
-      if (fwd_valid && slot_free) begin
+      case (fst)
+        F_IDLE:  if (fwd_valid && fwd_ready) fst <= F_READ;
+        F_READ:  fst <= F_PICK;
+        F_PICK:  fst <= F_SEND;
+        default: if (f_send && f_last) fst <= F_IDLE;
+      endcase
+      if (f_send) begin
         if (f.mtype == MSG_FWD_GETS) begin
           f_phase <= !f_phase;
 `ifndef BUG_NO_DOWNGRADE                              // fault injection only
@@ -258,13 +280,18 @@ module l1_cache
           cst     <= C_LOOKUP;
         end
 
-        C_LOOKUP: if (!fwd_valid) begin
+        C_LOOKUP: if (!f_busy) cst <= C_EXEC;
+
+        C_EXEC: begin
           if (c_hit) begin
-            if (c_write) state_q[c_idx] <= ST_M;     // includes silent E->M
-            cresp_valid <= 1'b1;
-            cresp_rdata <= x_old;
-            ev_hit      <= 1'b1;
-            cst         <= C_IDLE;
+            ev_hit <= 1'b1;
+            x_fill <= 1'b0;
+            if (c_write) begin
+              cst <= C_ALU;
+            end else begin
+              cresp_valid <= 1'b1;
+              cst         <= C_IDLE;
+            end
           end else if (!wb_valid) begin
             ev_miss    <= !c_match;
             ev_upgrade <= c_match;
@@ -278,18 +305,29 @@ module l1_cache
             end else begin
               cst <= C_REQ;                          // S victims drop silently
             end
+          end else begin
+            cst <= C_RETRY;                          // write-back pending
           end
         end
+
+        C_RETRY: cst <= C_LOOKUP;
 
         C_PUT: if (req_ready) cst <= C_REQ;
 
         C_REQ: if (req_ready) cst <= C_WAIT;
 
-        C_WAIT: if (do_fill) begin
-          state_q[c_idx] <= c_write ? ST_M : fill_state;
-          fill_valid     <= 1'b0;
+        C_WAIT: if (fill_valid && !f_busy) begin
+          fill_valid <= 1'b0;
+          x_fill     <= 1'b1;
+          cst        <= c_write ? C_ALU : C_COMMIT;
+        end
+
+        C_ALU:   cst <= C_MERGE;
+        C_MERGE: cst <= C_COMMIT;
+
+        C_COMMIT: if (do_commit) begin
+          state_q[c_idx] <= c_write ? ST_M : fill_state;   // includes silent E->M
           cresp_valid    <= 1'b1;
-          cresp_rdata    <= x_old;
           cst            <= C_IDLE;
         end
 
@@ -299,18 +337,44 @@ module l1_cache
   end
 
   // data path registers without reset
+  integer w;
   always_ff @(posedge clk) begin
-    if (do_fill) tag_q[c_idx] <= c_tag;
-    if (do_fill || (do_hit && c_write)) data_q[c_idx] <= x_merged;
-    if (rspi_valid && (ri.mtype == MSG_DATA_S || ri.mtype == MSG_DATA_E ||
-                       ri.mtype == MSG_DATA_M)) fill_data <= ri.data;
-    if (cst == C_LOOKUP && !fwd_valid && !c_hit && !wb_valid && c_owned_victim)
-      wb_data <= c_line;
+    x_load  <= (cst == C_LOOKUP || cst == C_EXEC || cst == C_REQ || cst == C_WAIT);
+    x_merge <= (cst == C_ALU) ? (4'b0001 << word_q) : 4'b0000;
+    if (x_load) x_old <= s_word;
+    for (w = 0; w < 4; w = w + 1)
+      if (x_load)          x_line[w*WORD_W +: WORD_W] <= s_line[w*WORD_W +: WORD_W];
+      else if (x_merge[w]) x_line[w*WORD_W +: WORD_W] <= x_new;
+    cresp_rdata <= x_load ? s_word : x_old;   // meaningful with cresp_valid only
+    x_new <= (op_q == OP_AMOADD) ? (x_old + wdata_q) : wdata_q;
+    if (cst == C_COMMIT) begin       // harmless to repeat while waiting for the slot
+      tag_q[c_idx]  <= c_tag;
+      data_q[c_idx] <= x_line;
+    end
+    if (!fill_valid) fill_data <= ri.data;   // fill_valid marks the real one
+    if (!wb_valid) wb_data <= c_line;        // wb_valid marks the real one
+    s_fill <= (cst == C_REQ || cst == C_WAIT);
+
+    if (cst == C_LOOKUP) begin
+      c_state <= state_q[c_idx];
+      c_vtag  <= tag_q[c_idx];
+      c_line  <= data_q[c_idx];
+      c_match <= (state_q[c_idx] != ST_I) && (tag_q[c_idx] == c_tag);
+    end
+
+    if (fst == F_IDLE) f <= fwd_flit;
+    if (fst == F_READ) begin
+      f_arr_hit <= (state_q[f_idx] != ST_I) && (tag_q[f_idx] == f.laddr[LADDR_W-1:IDX_W]);
+      f_wb_hit  <= wb_valid && (wb_laddr == f.laddr);
+      f_line    <= data_q[f_idx];
+    end else if (fst == F_PICK && f_wb_hit) begin
+      f_line    <= wb_data;
+    end
   end
 
 `ifndef SYNTHESIS
   // The directory must only ever forward a request to a cache that owns it
-  always @(posedge clk) if (rst_n && fwd_valid && f.mtype != MSG_INV) begin
+  always @(posedge clk) if (rst_n && f_send && f.mtype != MSG_INV) begin
     if (!f_arr_hit && !f_wb_hit) begin
       $display("ERROR %0t L1[%0d]: forward for line %h it does not hold", $time, NODE_ID, f.laddr);
       $fatal(1);

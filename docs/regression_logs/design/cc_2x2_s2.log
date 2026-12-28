@@ -2,30 +2,30 @@
 [1] Directed MESI transitions
     errors so far: 0
 [2] Unloaded latency, request to response
-    load miss, home = local tile                 10 cycles
-    load hit                                     3 cycles
-    load miss, home 1 hop away                   12 cycles
-    load miss, home at opposite corner           14 cycles
-    store miss, line E in core 0 (3-hop c2c)     18 cycles
-    load miss, line M in core 1 (3-hop c2c)      14 cycles
-    store upgrade, 1 other sharer                17 cycles
+    load miss, home = local tile                 25 cycles
+    load hit                                     4 cycles
+    load miss, home 1 hop away                   33 cycles
+    load miss, home at opposite corner           41 cycles
+    store miss, line E in core 0 (3-hop c2c)     49 cycles
+    load miss, line M in core 1 (3-hop c2c)      42 cycles
+    store upgrade, 1 other sharer                53 cycles
 [3] Atomic counter: 4 cores x 50 increments
-    finished in 797 cycles
+    finished in 1958 cycles
     counter = 200
 [4] Spin lock: 4 cores x 15 critical sections
-    finished in 2294 cycles
+    finished in 5869 cycles
     protected count = 60
 [5] Producer / consumers: 20 messages
-    finished in 3548 cycles
+    finished in 10650 cycles
 [6] Random stress: 4 cores x 750 operations
-    finished in 16848 cycles
+    finished in 45590 cycles
 [7] Read back every touched word
     252 words read
 --- Statistics ---
-    hits=3056 misses=3260 upgrades=160 owned_evictions=1526
-    invalidations=918 cache_to_cache=962
+    hits=6198 misses=3221 upgrades=156 owned_evictions=1564
+    invalidations=893 cache_to_cache=943
 --- Race coverage ---
-    forward hit write-back buffer=96 stale PUT at directory=96 INV during upgrade=3
---- checks=5539 errors=0 cycles=28633
+    forward hit write-back buffer=128 stale PUT at directory=128 INV during upgrade=19
+--- checks=8638 errors=0 cycles=75474
 TEST PASSED
-tb/tb_noc_cc.sv:492: $finish called at 286335000 (1ps)
+tb/tb_noc_cc.sv:495: $finish called at 754745000 (1ps)

@@ -48,17 +48,28 @@ module directory
   localparam logic [3:0] D_DATA    = 4'd7;
   localparam logic [3:0] D_WAIT    = 4'd8;
   localparam logic [3:0] D_WBACK   = 4'd9;
+  localparam logic [3:0] D_LATCH   = 4'd10;
 
   // ---- storage: single write port, synchronous read (block-RAM friendly) ----
   logic [LINE_W-1:0] mem [0:LINES-1];
   logic [ENT_W-1:0]  dir [0:LINES-1];
-  logic [LINE_W-1:0] mem_q;
-  logic [ENT_W-1:0]  dir_q;
+  logic [LINE_W-1:0] mem_rd, mem_q;      // RAM output, then a second register
+  logic [ENT_W-1:0]  dir_rd, dir_q;      // because block RAM is slow to read
 
-  logic              mem_we, dir_we;
-  logic [IDX_W-1:0]  mem_wa, dir_wa;
-  logic [LINE_W-1:0] mem_wd;
-  logic [ENT_W-1:0]  dir_wd;
+  // Write port, registered. The next transaction reads the arrays at least
+  // two cycles after the last write of this one, so it always sees it.
+  logic              mem_we, dir_we, mem_we_q, dir_we_q;
+  logic [IDX_W-1:0]  mem_wa, dir_wa, mem_wa_q, dir_wa_q;
+  logic [LINE_W-1:0] mem_wd, mem_wd_q;
+  logic [ENT_W-1:0]  dir_wd, dir_wd_q;
+
+  always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) {mem_we_q, dir_we_q} <= 2'b00;
+    else        {mem_we_q, dir_we_q} <= {mem_we, dir_we};
+  always_ff @(posedge clk) begin
+    mem_wa_q <= mem_wa;  mem_wd_q <= mem_wd;
+    dir_wa_q <= dir_wa;  dir_wd_q <= dir_wd;
+  end
 
   logic [3:0]         st;
   logic [IDX_W-1:0]   init_cnt;
@@ -66,12 +77,14 @@ module directory
   wire  [IDX_W-1:0]   idx = rq.laddr[LADDR_W-1:HM_W];
 
   always_ff @(posedge clk) begin
-    if (mem_we) mem[mem_wa] <= mem_wd;
-    mem_q <= mem[idx];
+    if (mem_we_q) mem[mem_wa_q] <= mem_wd_q;
+    mem_rd <= mem[idx];
+    mem_q  <= mem_rd;
   end
   always_ff @(posedge clk) begin
-    if (dir_we) dir[dir_wa] <= dir_wd;
-    dir_q <= dir[idx];
+    if (dir_we_q) dir[dir_wa_q] <= dir_wd_q;
+    dir_rd <= dir[idx];
+    dir_q  <= dir_rd;
   end
 
   // ---- decoded directory entry -----------------------------------------------
@@ -123,12 +136,13 @@ module directory
 
   // ---- array write ports ------------------------------------------------------------
   always_comb begin
-    mem_we = 1'b0; mem_wa = idx; mem_wd = rq.data;
+    mem_we = 1'b0; mem_wa = idx; mem_wd = ri.data;
     dir_we = 1'b0; dir_wa = idx; dir_wd = '0;
     if (st == D_INIT) begin
       mem_we = 1'b1; mem_wa = init_cnt; mem_wd = '0;
       dir_we = 1'b1; dir_wa = init_cnt; dir_wd = '0;
     end else if (st == D_EXEC) begin
+      mem_wd = rq.data;
       if (is_put) begin
         mem_we = put_live && (rq.mtype == MSG_PUTM);
         if (put_live) begin
@@ -153,7 +167,6 @@ module directory
 `ifndef BUG_WB_DATA_LOST                              // fault injection only
       mem_we = 1'b1;
 `endif
-      mem_wd = ri.data;
     end
   end
 
@@ -177,7 +190,7 @@ module directory
     ro.req   = rq.src;
     ro.laddr = rq.laddr;
     ro.mtype = (st == D_WBACK) ? MSG_WB_ACK : grant_q;
-    ro.data  = (st == D_WBACK) ? '0 : mem_q;
+    ro.data  = mem_q;                   // ignored in a WB_ACK
   end
   assign rspo_valid = (st == D_DATA) || (st == D_WBACK);
   assign rspo_flit  = ro;
@@ -212,15 +225,16 @@ module directory
           if (&init_cnt) st <= D_IDLE;
         end
 
-        D_IDLE: if (req_valid) begin
-          rq          <= req_flit;
+        D_IDLE: begin
+          rq          <= req_flit;        // only used once req_valid moves the FSM
           got_unblock <= 1'b0;
           got_wb      <= 1'b0;
           need_wb     <= 1'b0;
-          st          <= D_READ;
+          if (req_valid) st <= D_READ;
         end
 
-        D_READ: st <= D_EXEC;             // arrays being read
+        D_READ:  st <= D_LATCH;           // arrays being read
+        D_LATCH: st <= D_EXEC;            // RAM output being registered
 
         D_EXEC: begin
           owner_q <= e_owner;

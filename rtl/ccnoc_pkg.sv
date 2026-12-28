@@ -64,6 +64,9 @@ package ccnoc_pkg;
     logic [LINE_W-1:0]  data;
   } flit_t;
 
-  localparam int FLIT_W = 3*ID_W + 4 + LADDR_W + LINE_W;
+  // The control fields come first, so a network whose messages carry no data
+  // only needs the top CTRL_W bits of a flit.
+  localparam int CTRL_W = 3*ID_W + 4 + LADDR_W;
+  localparam int FLIT_W = CTRL_W + LINE_W;
 
 endpackage

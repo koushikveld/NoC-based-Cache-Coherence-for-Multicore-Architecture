@@ -1,3 +1,3 @@
-MESH 4x4: sent=8000 received=8000 cycles=1098 avg_latency=16.96 max_latency=94 errors=0
+MESH 4x4: sent=8000 received=8000 cycles=1356 avg_latency=34.77 max_latency=146 errors=0
 TEST PASSED
-tb/tb_noc_mesh.sv:97: $finish called at 11015000 (1ps)
+tb/tb_noc_mesh.sv:97: $finish called at 13595000 (1ps)
